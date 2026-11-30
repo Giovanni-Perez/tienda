@@ -27,7 +27,7 @@ export async function searchProduct(q: string): Promise<Product[]> {
 // ✔ Qué hace: Hago fetch POST para mandar el producto nuevo a la API
 // ➡ SIGUIENTE: Ir a api/products/route.ts → POST (Paso 15)
 export async function saveProduct(product: NewProduct): Promise<Product> {
-  const response = await fetch("process.env.NEXT_PUBLIC_API_BASE_URL", {
+  const response = await fetch("http://localhost:3000/api/products", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -46,7 +46,7 @@ export async function saveProduct(product: NewProduct): Promise<Product> {
 // ✔ Qué hace: Hago fetch PUT para mandar los cambios del producto editado
 // ➡ SIGUIENTE: Ir a api/products/[id]/route.ts → PUT (Paso 10)
 export async function updateProduct(id: number, product: NewProduct): Promise<Product> {
-	const response = await fetch(`process.env.NEXT_PUBLIC_API_BASE_URL${id}`, {
+	const response = await fetch(`http://localhost:3000/api/products/${id}`, {
 		method: "PUT",
 		headers: {
 			"Content-Type": "application/json"
